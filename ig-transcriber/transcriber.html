@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Video Transcriber</title>
+<style>
+body{background:#0d1117;color:#e6edf3;font-family:system-ui,sans-serif;max-width:800px;margin:40px auto;padding:0 20px}
+h1{font-size:22px}
+input,button,textarea{width:100%;padding:10px;margin:8px 0;background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:6px;box-sizing:border-box}
+button{background:#238636;cursor:pointer;font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+textarea{height:300px;font-family:monospace;font-size:13px}
+.row{display:flex;gap:8px}
+.row button{width:auto;flex:1}
+#status{color:#8b949e;font-size:13px}
+.bar{height:6px;background:#161b22;border-radius:3px;overflow:hidden;margin:8px 0}
+.fill{height:100%;background:#238636;width:0%;transition:width .3s}
+#dragOverlay{position:fixed;inset:0;background:rgba(35,134,54,.15);border:4px dashed #238636;z-index:9999;display:none;align-items:center;justify-content:center;font-size:24px;font-weight:600;color:#e6edf3;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="dragOverlay">Drop video anywhere</div>
+<h1>Video Transcriber</h1>
+<p id="status">Get free Groq API key at console.groq.com/keys. Paste below.</p>
+<input id="apikey" type="password" placeholder="Groq API key (gsk_...)">
+
+<p style="color:#8b949e;font-size:13px;margin-top:16px">Step 1: Run server.py locally (once), then paste Instagram/TikTok/YouTube/any link. It downloads + transcribes server-side.</p>
+<div class="row">
+<input id="urlInput" type="text" placeholder="https://www.instagram.com/reel/... or .mp4 URL">
+<button id="fetchUrl" style="flex:0 0 120px">Fetch</button>
+</div>
+
+<p style="color:#8b949e;font-size:13px;margin-top:16px">Step 2: Or upload / drag a file directly.</p>
+<input id="file" type="file" accept="video/*,audio/*">
+<div id="dropzone" style="border:2px dashed #30363d;border-radius:8px;padding:30px;text-align:center;color:#8b949e;margin:8px 0;cursor:pointer">
+Drag &amp; drop video here, or click to browse
+</div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<button id="run" disabled>Transcribe</button>
+<div class="row">
+<button id="copyTxt" disabled>Copy Text</button>
+<button id="dlSrt" disabled>Download SRT</button>
+</div>
+<textarea id="out" placeholder="Transcript appears here..." readonly></textarea>
+
+<script>
+const apikey=document.getElementById('apikey');
+const fileInp=document.getElementById('file');
+const run=document.getElementById('run');
+const out=document.getElementById('out');
+const status=document.getElementById('status');
+const fill=document.getElementById('fill');
+const copyTxt=document.getElementById('copyTxt');
+const dlSrt=document.getElementById('dlSrt');
+let srtData='';
+
+fileInp.onchange=()=>{run.disabled=!fileInp.files.length||!apikey.value;syncDropzone();};
+apikey.oninput=()=>{run.disabled=!fileInp.files.length||!apikey.value;localStorage.setItem('groq_api_key',apikey.value);};
+const savedKey=localStorage.getItem('groq_api_key');
+if(savedKey) apikey.value=savedKey;
+
+const dropzone=document.getElementById('dropzone');
+function syncDropzone(){
+  if(fileInp.files.length) dropzone.textContent='Selected: '+fileInp.files[0].name;
+}
+dropzone.onclick=()=>fileInp.click();
+const dragOverlay=document.getElementById('dragOverlay');
+let dragCounter=0;
+document.addEventListener('dragenter',(e)=>{e.preventDefault();dragCounter++;dragOverlay.style.display='flex';});
+document.addEventListener('dragover',(e)=>{e.preventDefault();});
+document.addEventListener('dragleave',(e)=>{e.preventDefault();dragCounter--;if(dragCounter<=0){dragCounter=0;dragOverlay.style.display='none';}});
+document.addEventListener('drop',(e)=>{
+  e.preventDefault();
+  dragCounter=0;
+  dragOverlay.style.display='none';
+  if(e.dataTransfer.files.length){
+    fileInp.files=e.dataTransfer.files;
+    fileInp.onchange();
+  }
+});
+
+document.getElementById('fetchUrl').onclick=async()=>{
+  const url=document.getElementById('urlInput').value.trim();
+  if(!url){setStatus('Paste a video URL first.');return;}
+  if(!apikey.value){setStatus('Paste your Groq API key first.');return;}
+  setStatus('Sending to local server (downloading + transcribing)...');
+  setProgress(20);
+  try{
+    const res=await fetch('http://localhost:8743/transcribe',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({url,groq_key:apikey.value})
+    });
+    setProgress(70);
+    const data=await res.json();
+    if(!res.ok) throw new Error(data.error||'Server error');
+    setProgress(100);
+    out.value=data.text||'';
+    if(data.segments&&data.segments.length){
+      srtData=buildSrt(data.segments);
+      dlSrt.disabled=false;
+    }
+    copyTxt.disabled=false;
+    run.disabled=true;
+    setStatus('Done (via local server).');
+  }catch(e){
+    setStatus('Server fetch failed: '+e.message+' — is server.py running? (python server.py)');
+  }
+  setTimeout(()=>setProgress(0),1000);
+};
+
+function setStatus(t){status.textContent=t;}
+function setProgress(p){fill.style.width=p+'%';}
+
+async function extractAudio(file){
+  setStatus('Extracting audio...');
+  const arrayBuf=await file.arrayBuffer();
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  const audioBuf=await ctx.decodeAudioData(arrayBuf);
+  const wavBlob=audioBufferToWav(audioBuf);
+  ctx.close();
+  return wavBlob;
+}
+
+function audioBufferToWav(buffer){
+  const numCh=1;
+  const sampleRate=16000;
+  const offlineCtx=new OfflineAudioContext(numCh,Math.ceil(buffer.duration*sampleRate),sampleRate);
+  const src=offlineCtx.createBufferSource();
+  src.buffer=buffer;
+  src.connect(offlineCtx.destination);
+  src.start();
+  return offlineCtx.startRendering().then(rendered=>{
+    const data=rendered.getChannelData(0);
+    const buf=new ArrayBuffer(44+data.length*2);
+    const view=new DataView(buf);
+    function writeStr(o,s){for(let i=0;i<s.length;i++)view.setUint8(o+i,s.charCodeAt(i));}
+    writeStr(0,'RIFF');view.setUint32(4,36+data.length*2,true);
+    writeStr(8,'WAVE');writeStr(12,'fmt ');
+    view.setUint32(16,16,true);view.setUint16(20,1,true);
+    view.setUint16(22,1,true);view.setUint32(24,sampleRate,true);
+    view.setUint32(28,sampleRate*2,true);view.setUint16(32,2,true);
+    view.setUint16(34,16,true);writeStr(36,'data');
+    view.setUint32(40,data.length*2,true);
+    let off=44;
+    for(let i=0;i<data.length;i++,off+=2){
+      let s=Math.max(-1,Math.min(1,data[i]));
+      view.setInt16(off,s<0?s*0x8000:s*0x7FFF,true);
+    }
+    return new Blob([view],{type:'audio/wav'});
+  });
+}
+
+function secToSrtTime(s){
+  const h=String(Math.floor(s/3600)).padStart(2,'0');
+  const m=String(Math.floor(s%3600/60)).padStart(2,'0');
+  const sec=String(Math.floor(s%60)).padStart(2,'0');
+  const ms=String(Math.floor((s%1)*1000)).padStart(3,'0');
+  return `${h}:${m}:${sec},${ms}`;
+}
+
+function buildSrt(segments){
+  return segments.map((seg,i)=>
+    `${i+1}\n${secToSrtTime(seg.start)} --> ${secToSrtTime(seg.end)}\n${seg.text.trim()}\n`
+  ).join('\n');
+}
+
+run.onclick=async()=>{
+  run.disabled=true;
+  out.value='';
+  copyTxt.disabled=true;
+  dlSrt.disabled=true;
+  setProgress(10);
+  try{
+    const file=fileInp.files[0];
+    const wav=await extractAudio(file);
+    setProgress(40);
+    setStatus('Uploading to Groq Whisper...');
+    const form=new FormData();
+    form.append('file',wav,'audio.wav');
+    form.append('model','whisper-large-v3');
+    form.append('response_format','verbose_json');
+    const res=await fetch('https://api.groq.com/openai/v1/audio/transcriptions',{
+      method:'POST',
+      headers:{'Authorization':'Bearer '+apikey.value},
+      body:form
+    });
+    setProgress(80);
+    if(!res.ok){
+      const errTxt=await res.text();
+      throw new Error('API error: '+res.status+' '+errTxt);
+    }
+    const data=await res.json();
+    setProgress(100);
+    out.value=data.text||'';
+    if(data.segments&&data.segments.length){
+      srtData=buildSrt(data.segments);
+      dlSrt.disabled=false;
+    }
+    copyTxt.disabled=false;
+    setStatus('Done.');
+  }catch(e){
+    setStatus('Error: '+e.message);
+  }
+  run.disabled=false;
+  setTimeout(()=>setProgress(0),1000);
+};
+
+copyTxt.onclick=()=>{navigator.clipboard.writeText(out.value);setStatus('Copied.');};
+dlSrt.onclick=()=>{
+  const blob=new Blob([srtData],{type:'text/plain'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='subtitles.srt';
+  a.click();
+};
+</script>
+</body>
+</html>

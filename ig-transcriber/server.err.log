@@ -1,0 +1,176 @@
+Address already in use
+Port 8743 is in use by another program. Either identify and stop that program, or start the server with a different port.
+Address already in use
+Port 8743 is in use by another program. Either identify and stop that program, or start the server with a different port.
+Address already in use
+Port 8743 is in use by another program. Either identify and stop that program, or start the server with a different port.
+Address already in use
+Port 8743 is in use by another program. Either identify and stop that program, or start the server with a different port.
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [30/Aug/2026 17:39:29] "[31m[1mPOST /transcribe HTTP/1.1[0m" 400 -
+127.0.0.1 - - [30/Aug/2026 17:41:23] "OPTIONS /transcribe HTTP/1.1" 200 -
+WARNING: DcY8QNyoTuK: writing DASH m4a. Only some players support this container. Install ffmpeg to fix this automatically
+127.0.0.1 - - [30/Aug/2026 17:41:29] "POST /transcribe HTTP/1.1" 200 -
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [02/Sep/2026 02:07:56] "OPTIONS /transcribe HTTP/1.1" 200 -
+WARNING: DcuOUQslWUt: writing DASH m4a. Only some players support this container. Install ffmpeg to fix this automatically
+127.0.0.1 - - [02/Sep/2026 02:07:59] "POST /transcribe HTTP/1.1" 200 -
+127.0.0.1 - - [02/Sep/2026 02:08:13] "OPTIONS /transcribe HTTP/1.1" 200 -
+WARNING: DcaH5YQDX9I: writing DASH m4a. Only some players support this container. Install ffmpeg to fix this automatically
+127.0.0.1 - - [02/Sep/2026 02:08:16] "POST /transcribe HTTP/1.1" 200 -
+127.0.0.1 - - [02/Sep/2026 02:11:26] "OPTIONS /transcribe HTTP/1.1" 200 -
+WARNING: DcI2hsRKkYN: writing DASH m4a. Only some players support this container. Install ffmpeg to fix this automatically
+127.0.0.1 - - [02/Sep/2026 02:11:30] "POST /transcribe HTTP/1.1" 200 -
+127.0.0.1 - - [02/Sep/2026 14:27:54] "OPTIONS /transcribe HTTP/1.1" 200 -
+WARNING: DcmQuxtSD1C: writing DASH m4a. Only some players support this container. Install ffmpeg to fix this automatically
+127.0.0.1 - - [02/Sep/2026 14:27:57] "POST /transcribe HTTP/1.1" 200 -
+127.0.0.1 - - [02/Sep/2026 14:28:13] "OPTIONS /transcribe HTTP/1.1" 200 -
+ERROR: [generic] "Ten of Ten Men's Purchases Batman Edition Bell and Rose BR5 Thursday Booth Co-Captain Muscat Lentosh Arcturus Villains Air Travel Pack 3 Caran Dash 849 Short 519 Classic Leatherjack Lullabow Sandal 33 Oliver People Carry Grandson" is not a valid URL
+127.0.0.1 - - [02/Sep/2026 14:28:13] "[35m[1mPOST /transcribe HTTP/1.1[0m" 500 -
+127.0.0.1 - - [02/Sep/2026 14:28:32] "OPTIONS /transcribe HTTP/1.1" 200 -
+WARNING: DcjHHv7y7EP: writing DASH m4a. Only some players support this container. Install ffmpeg to fix this automatically
+127.0.0.1 - - [02/Sep/2026 14:28:35] "POST /transcribe HTTP/1.1" 200 -
+127.0.0.1 - - [02/Sep/2026 14:29:03] "OPTIONS /transcribe HTTP/1.1" 200 -
+WARNING: DchAByIy-oa: writing DASH m4a. Only some players support this container. Install ffmpeg to fix this automatically
+127.0.0.1 - - [02/Sep/2026 14:29:05] "POST /transcribe HTTP/1.1" 200 -
+127.0.0.1 - - [02/Sep/2026 14:29:19] "OPTIONS /transcribe HTTP/1.1" 200 -
+WARNING: DceW2ogSwEe: writing DASH m4a. Only some players support this container. Install ffmpeg to fix this automatically
+127.0.0.1 - - [02/Sep/2026 14:29:22] "POST /transcribe HTTP/1.1" 200 -
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [06/Sep/2026 02:46:52] "OPTIONS /transcribe HTTP/1.1" 200 -
+WARNING: DcRb1qhz-nr: writing DASH m4a. Only some players support this container. Install ffmpeg to fix this automatically
+127.0.0.1 - - [06/Sep/2026 02:46:58] "POST /transcribe HTTP/1.1" 200 -
+127.0.0.1 - - [06/Sep/2026 02:51:12] "OPTIONS /transcribe HTTP/1.1" 200 -
+WARNING: DcRCbBNTMSK: writing DASH m4a. Only some players support this container. Install ffmpeg to fix this automatically
+127.0.0.1 - - [06/Sep/2026 02:51:17] "POST /transcribe HTTP/1.1" 200 -
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [07/Sep/2026 06:05:02] "[33mGET / HTTP/1.1[0m" 404 -
+127.0.0.1 - - [07/Sep/2026 06:05:02] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [12/Sep/2026 10:15:34] "OPTIONS /transcribe HTTP/1.1" 200 -
+WARNING: DchBeaqyi9o: writing DASH m4a. Only some players support this container. Install ffmpeg to fix this automatically
+127.0.0.1 - - [12/Sep/2026 10:15:39] "POST /transcribe HTTP/1.1" 200 -
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [01/Oct/2026 23:00:43] "OPTIONS /transcribe HTTP/1.1" 200 -
+WARNING: DcwRP_aMc0w: writing DASH m4a. Only some players support this container. Install ffmpeg to fix this automatically
+127.0.0.1 - - [01/Oct/2026 23:00:49] "POST /transcribe HTTP/1.1" 200 -
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [10/Oct/2026 08:03:03] "OPTIONS /transcribe HTTP/1.1" 200 -
+WARNING: DaxYL1MwEei: writing DASH m4a. Only some players support this container. Install ffmpeg to fix this automatically
+127.0.0.1 - - [10/Oct/2026 08:03:08] "POST /transcribe HTTP/1.1" 200 -
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8743
+[33mPress CTRL+C to quit[0m
